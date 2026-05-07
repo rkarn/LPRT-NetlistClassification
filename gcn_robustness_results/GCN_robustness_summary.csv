@@ -1,0 +1,7 @@
+split,experiment,best_epoch,best_val_accuracy,final_test_accuracy,num_train_graphs,num_val_graphs,num_test_graphs
+iscas85,baseline_clean_only,12,0.45454545454545453,0.45454545454545453,11,22,11
+iscas85,perturbation_augmentation,6,0.09090909090909091,1.0,121,11,11
+iscas85,adversarial_perturbation_training,9,0.2727272727272727,1.0,176,11,11
+epfl,baseline_clean_only,47,1.0,1.0,12,24,12
+epfl,perturbation_augmentation,13,0.25,1.0,132,12,12
+epfl,adversarial_perturbation_training,7,0.5833333333333334,1.0,192,12,12

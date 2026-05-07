@@ -1,0 +1,13 @@
+task,benchmarks_with_any_raw_change_vs_original,total_benchmarks
+01_original,0,30
+02_balance,27,30
+03_rewrite,27,30
+04_refactor,27,30
+05_deep,27,30
+06_gs_and_or_not,27,30
+07_gs_and_or_xor_not,27,30
+08_gs_nand_not,27,30
+09_lib_area,27,30
+10_lib_delay,27,30
+11_lut4,27,30
+12_lut6_abc9,30,30

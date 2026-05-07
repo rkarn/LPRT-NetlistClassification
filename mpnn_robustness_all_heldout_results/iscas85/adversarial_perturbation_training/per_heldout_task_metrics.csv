@@ -1,0 +1,7 @@
+split,experiment,model,test_task,num_graphs,accuracy,macro_precision,macro_recall,macro_f1
+iscas85,adversarial_perturbation_training,MPNN,13_inv_pair_insert,11,1.0,1.0,1.0,1.0
+iscas85,adversarial_perturbation_training,MPNN,14_buffer_insert,11,1.0,1.0,1.0,1.0
+iscas85,adversarial_perturbation_training,MPNN,15_buffer_remove,11,1.0,1.0,1.0,1.0
+iscas85,adversarial_perturbation_training,MPNN,16_demorgan_rewrite,11,1.0,1.0,1.0,1.0
+iscas85,adversarial_perturbation_training,MPNN,17_gate_decomposition,11,0.6363636363636364,0.5151515151515151,0.6363636363636364,0.5454545454545454
+iscas85,adversarial_perturbation_training,MPNN,18_fanout_preserve_rewire,11,1.0,1.0,1.0,1.0

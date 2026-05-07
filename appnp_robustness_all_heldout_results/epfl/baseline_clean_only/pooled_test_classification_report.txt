@@ -1,0 +1,18 @@
+              precision    recall  f1-score   support
+
+    Priority       0.00      0.00      0.00         6
+       adder       0.00      0.00      0.00         6
+     arbiter       0.00      0.00      0.00         6
+         bar       0.00      0.00      0.00         6
+       cavlc       0.00      0.00      0.00         6
+        ctrl       0.00      0.00      0.00         6
+         dec       0.46      1.00      0.63         6
+         i2c       0.00      0.00      0.00         6
+   int2float       0.00      0.00      0.00         6
+         max       0.33      0.83      0.48         6
+      router       0.18      1.00      0.30         6
+         sin       1.00      0.83      0.91         6
+
+    accuracy                           0.31        72
+   macro avg       0.16      0.31      0.19        72
+weighted avg       0.16      0.31      0.19        72

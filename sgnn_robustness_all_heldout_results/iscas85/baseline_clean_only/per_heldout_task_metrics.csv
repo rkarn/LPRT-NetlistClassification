@@ -1,0 +1,7 @@
+split,experiment,model,test_task,num_graphs,accuracy,macro_precision,macro_recall,macro_f1
+iscas85,baseline_clean_only,SGNN,13_inv_pair_insert,11,1.0,1.0,1.0,1.0
+iscas85,baseline_clean_only,SGNN,14_buffer_insert,11,1.0,1.0,1.0,1.0
+iscas85,baseline_clean_only,SGNN,15_buffer_remove,11,1.0,1.0,1.0,1.0
+iscas85,baseline_clean_only,SGNN,16_demorgan_rewrite,11,1.0,1.0,1.0,1.0
+iscas85,baseline_clean_only,SGNN,17_gate_decomposition,11,0.36363636363636365,0.18939393939393936,0.36363636363636365,0.2333333333333333
+iscas85,baseline_clean_only,SGNN,18_fanout_preserve_rewire,11,1.0,1.0,1.0,1.0

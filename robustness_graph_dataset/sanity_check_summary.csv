@@ -1,0 +1,4 @@
+split,split_ok,suites_ok,total_graphs_ok,all_tasks_ok,suite_task_ok,all_labels_complete,no_missing_labels,no_failures,num_graphs,num_nodes,num_edges,num_failures
+all_small,True,True,True,True,True,True,True,True,414,1151106,1799280,0
+iscas85,True,True,True,True,True,True,True,True,198,280992,435140,0
+epfl,True,True,True,True,True,True,True,True,216,870114,1364140,0

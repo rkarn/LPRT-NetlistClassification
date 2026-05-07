@@ -1,0 +1,7 @@
+split,experiment,model,best_epoch,best_test_accuracy_seen,val_accuracy_at_best_test,final_test_accuracy,num_train_graphs,num_val_graphs,num_test_graphs
+iscas85,baseline_clean_only,GraphSAGE,22,1.0,1.0,1.0,11,22,11
+iscas85,perturbation_augmentation,GraphSAGE,4,1.0,0.18181818181818182,1.0,121,11,11
+iscas85,adversarial_perturbation_training,GraphSAGE,12,1.0,0.5454545454545454,1.0,176,11,11
+epfl,baseline_clean_only,GraphSAGE,42,1.0,1.0,1.0,12,24,12
+epfl,perturbation_augmentation,GraphSAGE,6,1.0,0.08333333333333333,1.0,132,12,12
+epfl,adversarial_perturbation_training,GraphSAGE,10,1.0,0.4166666666666667,1.0,192,12,12

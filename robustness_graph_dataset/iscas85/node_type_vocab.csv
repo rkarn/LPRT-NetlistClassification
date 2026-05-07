@@ -1,0 +1,12 @@
+norm_type,norm_type_id
+$and,0
+$not,1
+$or,2
+$xor,3
+CONST0,4
+CONST1,5
+PI,6
+PO,7
+SHIFT,8
+__lp_buf,9
+__lp_invpair,10

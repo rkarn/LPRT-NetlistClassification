@@ -1,0 +1,8 @@
+file,benchmark_name,size_mb
+div.v,div,4.402804374694824
+log2.v,log2,2.031510353088379
+memctrl.v,memctrl,3.574800491333008
+multiplier.v,multiplier,1.850809097290039
+sqrt.v,sqrt,1.6124067306518555
+square.v,square,1.4731025695800781
+voter.v,voter,1.1066303253173828

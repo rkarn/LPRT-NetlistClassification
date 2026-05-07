@@ -1,0 +1,13 @@
+benchmark_name,benchmark_label_id,suite
+Priority,0,EPFL
+adder,1,EPFL
+arbiter,2,EPFL
+bar,3,EPFL
+cavlc,15,EPFL
+ctrl,16,EPFL
+dec,17,EPFL
+i2c,18,EPFL
+int2float,19,EPFL
+max,20,EPFL
+router,21,EPFL
+sin,22,EPFL
