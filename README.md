@@ -388,12 +388,8 @@ Visualization methods include:
 Main dependencies include:
 
 ```bash
-torch
-torch-geometric
-numpy
-pandas
-scikit-learn
-matplotlib
+- Python: torch, torch-geometric, numpy, pandas, scikit-learn, matplotlib
+- Yosys and ABC for resynthesis
 ```
 
 ---
