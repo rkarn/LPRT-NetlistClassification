@@ -1,4 +1,4 @@
-# Logic-Preserving Robustness Training for GNN-Based Gate-Level Netlist Detection
+# Logic-Preserving Robustness Training for GNN-Based Gate-Level Netlist Analysis
 
 This repository contains the complete experimental pipeline for evaluating the robustness of multiple Graph Neural Network (GNN) architectures on logic-preserving perturbations of hardware netlists derived from ISCAS’85 and EPFL benchmark circuits.  
 The work studies how different GNN architectures behave under resynthesis-based transformations and adversarial perturbation settings while analyzing embedding stability, prediction robustness, and representation invariance.
