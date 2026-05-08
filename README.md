@@ -245,6 +245,10 @@ Implements robustness evaluation using Graph U-Net architectures.
 
 Studies hierarchical pooling robustness under structural perturbations.
 
+## `Robustness training other MLs (non-GNNs).ipynb`
+
+Implements the fully connected neural network (FCNN), decision tree (DT) and k-nearest neighbor (k-NN) instead of GNN to isnpect the performance of these non-GNN model for robustness training. 
+
 ---
 
 # Dataset and Data Generation Folders
