@@ -1,0 +1,283 @@
+# =============================================================================
+# COMBINED FIGURE: Margin mean ± std for ISCAS85 and EPFL
+# Main panel: DeMorgan + Gate Decomposition
+# Zoom panel: DeMorgan only
+# Saves both splits side by side as one PDF/PNG.
+# =============================================================================
+
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
+
+# =============================================================================
+# CONFIG
+# =============================================================================
+
+OUT_DIR = "representative_metric_plots"
+os.makedirs(OUT_DIR, exist_ok=True)
+
+METRIC_NAME = "Margin"
+SAVE_PREFIX = "margin_mean_std_demorgan_gate_decomposition_side_by_side"
+
+GNNS = [
+    "GCN", "GSAGE", "GIN", "GAT", "MPNN",
+    "APPNP", "G-U-Net", "HetGNN", "SGNN", "GTN"
+]
+
+PERTURBATIONS = [
+    "DeMorgan",
+    "Gate Decomposition",
+]
+
+# =============================================================================
+# DATA: Margin mean ± std
+# =============================================================================
+
+rows = [
+    # -------------------------------------------------------------------------
+    # ISCAS85
+    # -------------------------------------------------------------------------
+    ("ISCAS85", "GCN",     "DeMorgan",           0.5451, 0.3501),
+    ("ISCAS85", "GCN",     "Gate Decomposition", 0.6710, 0.3376),
+
+    ("ISCAS85", "GSAGE",   "DeMorgan",           0.3450, 0.2990),
+    ("ISCAS85", "GSAGE",   "Gate Decomposition", 0.2160, 0.2740),
+
+    ("ISCAS85", "GIN",     "DeMorgan",           0.8766, 0.2935),
+    ("ISCAS85", "GIN",     "Gate Decomposition", 0.6964, 0.3428),
+
+    ("ISCAS85", "GAT",     "DeMorgan",           0.5370, 0.3231),
+    ("ISCAS85", "GAT",     "Gate Decomposition", 0.6050, 0.2775),
+
+    ("ISCAS85", "MPNN",    "DeMorgan",           0.8588, 0.1738),
+    ("ISCAS85", "MPNN",    "Gate Decomposition", 0.6500, 0.2879),
+
+    ("ISCAS85", "APPNP",   "DeMorgan",           0.9078, 0.1876),
+    ("ISCAS85", "APPNP",   "Gate Decomposition", 0.7229, 0.3197),
+
+    ("ISCAS85", "G-U-Net", "DeMorgan",           0.9136, 0.0941),
+    ("ISCAS85", "G-U-Net", "Gate Decomposition", 0.6447, 0.3130),
+
+    ("ISCAS85", "HetGNN",  "DeMorgan",           0.9784, 0.0199),
+    ("ISCAS85", "HetGNN",  "Gate Decomposition", 0.3907, 0.3275),
+
+    ("ISCAS85", "SGNN",    "DeMorgan",           0.9610, 0.0320),
+    ("ISCAS85", "SGNN",    "Gate Decomposition", 0.4769, 0.3759),
+
+    ("ISCAS85", "GTN",     "DeMorgan",           0.7337, 0.2977),
+    ("ISCAS85", "GTN",     "Gate Decomposition", 0.7431, 0.2786),
+
+    # -------------------------------------------------------------------------
+    # EPFL
+    # -------------------------------------------------------------------------
+    ("EPFL", "GCN",     "DeMorgan",           0.6299, 0.3514),
+    ("EPFL", "GCN",     "Gate Decomposition", 0.7153, 0.3033),
+
+    ("EPFL", "GSAGE",   "DeMorgan",           0.9000, 0.0780),
+    ("EPFL", "GSAGE",   "Gate Decomposition", 0.7210, 0.2620),
+
+    ("EPFL", "GIN",     "DeMorgan",           0.9673, 0.0368),
+    ("EPFL", "GIN",     "Gate Decomposition", 0.7810, 0.2798),
+
+    ("EPFL", "GAT",     "DeMorgan",           0.4157, 0.3108),
+    ("EPFL", "GAT",     "Gate Decomposition", 0.5395, 0.2983),
+
+    ("EPFL", "MPNN",    "DeMorgan",           0.7173, 0.2950),
+    ("EPFL", "MPNN",    "Gate Decomposition", 0.6072, 0.3616),
+
+    ("EPFL", "APPNP",   "DeMorgan",           0.5155, 0.2043),
+    ("EPFL", "APPNP",   "Gate Decomposition", 0.4167, 0.2105),
+
+    ("EPFL", "G-U-Net", "DeMorgan",           0.8143, 0.1857),
+    ("EPFL", "G-U-Net", "Gate Decomposition", 0.5391, 0.3564),
+
+    ("EPFL", "HetGNN",  "DeMorgan",           0.9716, 0.0214),
+    ("EPFL", "HetGNN",  "Gate Decomposition", 0.4438, 0.3455),
+
+    ("EPFL", "SGNN",    "DeMorgan",           0.8014, 0.2697),
+    ("EPFL", "SGNN",    "Gate Decomposition", 0.6283, 0.3424),
+
+    ("EPFL", "GTN",     "DeMorgan",           0.6377, 0.2758),
+    ("EPFL", "GTN",     "Gate Decomposition", 0.4843, 0.3387),
+]
+
+df = pd.DataFrame(
+    rows,
+    columns=["Split", "GNN", "Perturbation", "mean", "std"],
+)
+
+df["GNN"] = pd.Categorical(df["GNN"], categories=GNNS, ordered=True)
+df["Perturbation"] = pd.Categorical(
+    df["Perturbation"],
+    categories=PERTURBATIONS,
+    ordered=True,
+)
+
+df_plot = df.copy()
+df_plot["mean"] = pd.to_numeric(df_plot["mean"], errors="coerce")
+df_plot["std"] = pd.to_numeric(df_plot["std"], errors="coerce").fillna(0.0)
+
+
+def _ordered_split_df(split_name):
+    sub = df_plot[df_plot["Split"].astype(str).str.upper() == split_name.upper()].copy()
+
+    if sub.empty:
+        raise RuntimeError(f"No rows found for split={split_name}")
+
+    sub["GNN"] = pd.Categorical(sub["GNN"], categories=GNNS, ordered=True)
+    sub["Perturbation"] = pd.Categorical(
+        sub["Perturbation"],
+        categories=PERTURBATIONS,
+        ordered=True,
+    )
+
+    return sub
+
+
+def draw_split_panel(fig, gs_cell, split_name, show_legend=False):
+    sub = _ordered_split_df(split_name)
+
+    inner = gs_cell.subgridspec(
+        1,
+        2,
+        width_ratios=[2.7, 1.2],
+        wspace=0.12,
+    )
+
+    ax = fig.add_subplot(inner[0, 0])
+    ax_zoom = fig.add_subplot(inner[0, 1])
+
+    base_y = np.arange(len(GNNS))
+    offsets = {
+        "DeMorgan": -0.13,
+        "Gate Decomposition": 0.13,
+    }
+
+    # -----------------------------
+    # Main plot: DeMorgan + Gate Decomposition
+    # -----------------------------
+    for perturbation in PERTURBATIONS:
+        psub = (
+            sub[sub["Perturbation"] == perturbation]
+            .set_index("GNN")
+            .reindex(GNNS)
+            .reset_index()
+        )
+
+        means = psub["mean"].astype(float).values
+        stds = psub["std"].astype(float).values
+
+        ax.errorbar(
+            means,
+            base_y + offsets[perturbation],
+            xerr=stds,
+            fmt="o",
+            capsize=2.2,
+            markersize=3.8,
+            linewidth=0.9,
+            label=perturbation,
+            alpha=0.9,
+        )
+
+    ax.set_xlim(0.0, 1.2)
+    ax.set_xticks(np.arange(0.0, 1.21, 0.2))
+
+    ax.set_yticks(base_y)
+    ax.set_yticklabels(GNNS, fontsize=7)
+    ax.invert_yaxis()
+
+    ax.set_xlabel(METRIC_NAME + " mean ± std", fontsize=8)
+    ax.set_ylabel("")
+    ax.set_title(f"{split_name}: main", fontsize=9)
+
+    ax.tick_params(axis="x", labelsize=7)
+    ax.grid(axis="x", linestyle="--", alpha=0.35)
+
+    if show_legend:
+        ax.legend(
+            fontsize=7,
+            loc="upper center",
+            bbox_to_anchor=(1.95, -0.15),
+            ncol=2,
+            frameon=True,
+        )
+
+    # -----------------------------
+    # Zoom plot: DeMorgan only
+    # -----------------------------
+    zsub = (
+        sub[sub["Perturbation"] == "DeMorgan"]
+        .set_index("GNN")
+        .reindex(GNNS)
+        .reset_index()
+    )
+
+    z_means = zsub["mean"].astype(float).values
+    z_stds = zsub["std"].astype(float).values
+
+    ax_zoom.errorbar(
+        z_means,
+        base_y,
+        xerr=z_stds,
+        fmt="o",
+        capsize=2.2,
+        markersize=3.8,
+        linewidth=0.9,
+        alpha=0.9,
+    )
+
+    zx_min = np.nanmin(z_means - z_stds)
+    zx_max = np.nanmax(z_means + z_stds)
+    zx_pad = 0.18 * max(0.001, zx_max - zx_min)
+    ax_zoom.set_xlim(zx_min - zx_pad, zx_max + zx_pad)
+
+    ax_zoom.set_yticks(base_y)
+    ax_zoom.set_yticklabels([], fontsize=7)
+    ax_zoom.invert_yaxis()
+
+    #ax_zoom.set_xlabel(METRIC_NAME + " mean ± std", fontsize=8)
+    ax_zoom.set_ylabel("")
+    ax_zoom.set_title("Zoom", fontsize=9)
+
+    ax_zoom.tick_params(axis="x", labelsize=7)
+    ax_zoom.grid(axis="x", linestyle="--", alpha=0.35)
+
+    return ax, ax_zoom
+
+
+# =============================================================================
+# BUILD SIDE-BY-SIDE FIGURE
+# =============================================================================
+
+fig = plt.figure(figsize=(6.0, 4.0))
+
+gs = GridSpec(
+    1,
+    2,
+    figure=fig,
+    width_ratios=[1, 1],
+    wspace=0.28,
+)
+
+draw_split_panel(fig, gs[0, 0], "ISCAS85", show_legend=True)
+draw_split_panel(fig, gs[0, 1], "EPFL", show_legend=False)
+
+fig.suptitle(
+    r"Decision margin under LPRT held-out perturbations",
+    fontsize=10,
+    y=0.995,
+)
+
+plt.tight_layout(rect=[0, 0, 1, 0.96])
+
+pdf_path = os.path.join(OUT_DIR, f"{SAVE_PREFIX}.pdf")
+png_path = os.path.join(OUT_DIR, f"{SAVE_PREFIX}.png")
+
+plt.savefig(pdf_path, dpi=300, bbox_inches="tight")
+plt.savefig(png_path, dpi=300, bbox_inches="tight")
+plt.show()
+
+print(f"Saved: {pdf_path}")
+print(f"Saved: {png_path}")

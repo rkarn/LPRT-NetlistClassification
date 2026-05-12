@@ -1,0 +1,403 @@
+# =============================================================================
+# COMBINED FIGURE: D_emb mean ± std for ISCAS85 and EPFL
+# Main panel: DeMorgan + Gate Decomposition
+# Zoom panel: DeMorgan only, with GNN names shown
+# Saves both splits side by side as one PDF/PNG.
+# =============================================================================
+
+# Cell: Representative metric plot for D_emb mean ± std
+# Produces one ISCAS85 plot and one EPFL plot across all GNNs and perturbations.
+
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# =============================================================================
+# CONFIG
+# =============================================================================
+
+OUT_DIR = "representative_metric_plots"
+os.makedirs(OUT_DIR, exist_ok=True)
+
+METRIC_NAME = r"$D_{\mathrm{emb}}$"
+SAVE_PREFIX = "demb_mean_std"
+
+GNNS = [
+    "GCN", "GSAGE", "GIN", "GAT", "MPNN",
+    "APPNP", "G-U-Net", "HetGNN", "SGNN", "GTN"
+]
+
+PERTURBATIONS = [
+    "Inverter Pair",
+    "Buffer Insertion",
+    "Buffer Removal",
+    "DeMorgan",
+    "Gate Decomposition",
+    "Fanout Rewire",
+]
+
+# =============================================================================
+# DATA: D_emb mean ± std
+# =============================================================================
+
+rows = [
+    # -------------------------------------------------------------------------
+    # ISCAS85
+    # -------------------------------------------------------------------------
+    ("ISCAS85", "GCN",       "Inverter Pair",      1.226, 4.024),
+    ("ISCAS85", "GCN",       "Buffer Insertion",   1.262, 3.981),
+    ("ISCAS85", "GCN",       "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "GCN",       "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "GCN",       "Gate Decomposition", 8.949, 5.110),
+    ("ISCAS85", "GCN",       "Fanout Rewire",      0.000, 0.000),
+
+    ("ISCAS85", "GSAGE",     "Inverter Pair",      9.851, 31.964),
+    ("ISCAS85", "GSAGE",     "Buffer Insertion",   9.874, 32.010),
+    ("ISCAS85", "GSAGE",     "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "GSAGE",     "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "GSAGE",     "Gate Decomposition", 4.925, 2.494),
+    ("ISCAS85", "GSAGE",     "Fanout Rewire",      0.000, 0.000),
+
+    ("ISCAS85", "GIN",       "Inverter Pair",      2.147, 6.942),
+    ("ISCAS85", "GIN",       "Buffer Insertion",   2.334, 7.677),
+    ("ISCAS85", "GIN",       "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "GIN",       "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "GIN",       "Gate Decomposition", 23.082, 10.336),
+    ("ISCAS85", "GIN",       "Fanout Rewire",      0.000, 0.000),
+
+    ("ISCAS85", "GAT",       "Inverter Pair",      1.331, 4.328),
+    ("ISCAS85", "GAT",       "Buffer Insertion",   1.326, 4.316),
+    ("ISCAS85", "GAT",       "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "GAT",       "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "GAT",       "Gate Decomposition", 9.634, 5.944),
+    ("ISCAS85", "GAT",       "Fanout Rewire",      0.000, 0.000),
+
+    ("ISCAS85", "MPNN",      "Inverter Pair",      0.009, 0.018),
+    ("ISCAS85", "MPNN",      "Buffer Insertion",   0.008, 0.017),
+    ("ISCAS85", "MPNN",      "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "MPNN",      "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "MPNN",      "Gate Decomposition", 10.994, 7.583),
+    ("ISCAS85", "MPNN",      "Fanout Rewire",      0.000, 0.000),
+
+    ("ISCAS85", "APPNP",     "Inverter Pair",      0.080, 0.223),
+    ("ISCAS85", "APPNP",     "Buffer Insertion",   0.087, 0.221),
+    ("ISCAS85", "APPNP",     "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "APPNP",     "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "APPNP",     "Gate Decomposition", 5.508, 3.100),
+    ("ISCAS85", "APPNP",     "Fanout Rewire",      0.000, 0.000),
+
+    ("ISCAS85", "G-U-Net", "Inverter Pair",      0.334, 0.648),
+    ("ISCAS85", "G-U-Net", "Buffer Insertion",   0.257, 0.464),
+    ("ISCAS85", "G-U-Net", "Buffer Removal",     0.081, 0.150),
+    ("ISCAS85", "G-U-Net", "DeMorgan",           0.081, 0.130),
+    ("ISCAS85", "G-U-Net", "Gate Decomposition", 11.270, 6.478),
+    ("ISCAS85", "G-U-Net", "Fanout Rewire",      0.091, 0.168),
+
+    ("ISCAS85", "HetGNN",    "Inverter Pair",      0.220, 0.680),
+    ("ISCAS85", "HetGNN",    "Buffer Insertion",   0.218, 0.680),
+    ("ISCAS85", "HetGNN",    "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "HetGNN",    "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "HetGNN",    "Gate Decomposition", 15.723, 4.633),
+    ("ISCAS85", "HetGNN",    "Fanout Rewire",      0.000, 0.000),
+
+    ("ISCAS85", "SGNN",      "Inverter Pair",      1.141, 3.059),
+    ("ISCAS85", "SGNN",      "Buffer Insertion",   1.147, 3.058),
+    ("ISCAS85", "SGNN",      "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "SGNN",      "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "SGNN",      "Gate Decomposition", 15.899, 6.290),
+    ("ISCAS85", "SGNN",      "Fanout Rewire",      0.000, 0.000),
+
+    ("ISCAS85", "GTN",       "Inverter Pair",      0.041, 0.095),
+    ("ISCAS85", "GTN",       "Buffer Insertion",   0.038, 0.092),
+    ("ISCAS85", "GTN",       "Buffer Removal",     0.000, 0.000),
+    ("ISCAS85", "GTN",       "DeMorgan",           0.000, 0.000),
+    ("ISCAS85", "GTN",       "Gate Decomposition", 12.082, 6.270),
+    ("ISCAS85", "GTN",       "Fanout Rewire",      0.000, 0.000),
+
+    # -------------------------------------------------------------------------
+    # EPFL
+    # -------------------------------------------------------------------------
+    ("EPFL", "GCN",       "Inverter Pair",      2.591, 4.691),
+    ("EPFL", "GCN",       "Buffer Insertion",   2.585, 4.680),
+    ("EPFL", "GCN",       "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "GCN",       "DeMorgan",           0.000, 0.000),
+    ("EPFL", "GCN",       "Gate Decomposition", 4.828, 2.883),
+    ("EPFL", "GCN",       "Fanout Rewire",      0.000, 0.000),
+
+    ("EPFL", "GSAGE",     "Inverter Pair",      46.404, 83.959),
+    ("EPFL", "GSAGE",     "Buffer Insertion",   46.313, 83.795),
+    ("EPFL", "GSAGE",     "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "GSAGE",     "DeMorgan",           0.000, 0.000),
+    ("EPFL", "GSAGE",     "Gate Decomposition", 10.976, 8.678),
+    ("EPFL", "GSAGE",     "Fanout Rewire",      0.000, 0.000),
+
+    ("EPFL", "GIN",       "Inverter Pair",      0.110, 0.275),
+    ("EPFL", "GIN",       "Buffer Insertion",   0.108, 0.273),
+    ("EPFL", "GIN",       "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "GIN",       "DeMorgan",           0.000, 0.000),
+    ("EPFL", "GIN",       "Gate Decomposition", 28.259, 15.593),
+    ("EPFL", "GIN",       "Fanout Rewire",      0.000, 0.000),
+
+    ("EPFL", "GAT",       "Inverter Pair",      3.718, 6.732),
+    ("EPFL", "GAT",       "Buffer Insertion",   3.713, 6.722),
+    ("EPFL", "GAT",       "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "GAT",       "DeMorgan",           0.000, 0.000),
+    ("EPFL", "GAT",       "Gate Decomposition", 3.347, 1.612),
+    ("EPFL", "GAT",       "Fanout Rewire",      0.000, 0.000),
+
+    ("EPFL", "MPNN",      "Inverter Pair",      2.363, 4.316),
+    ("EPFL", "MPNN",      "Buffer Insertion",   2.361, 4.312),
+    ("EPFL", "MPNN",      "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "MPNN",      "DeMorgan",           0.000, 0.000),
+    ("EPFL", "MPNN",      "Gate Decomposition", 4.061, 3.699),
+    ("EPFL", "MPNN",      "Fanout Rewire",      0.000, 0.000),
+
+    ("EPFL", "APPNP",     "Inverter Pair",      0.825, 1.511),
+    ("EPFL", "APPNP",     "Buffer Insertion",   0.822, 1.506),
+    ("EPFL", "APPNP",     "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "APPNP",     "DeMorgan",           0.000, 0.000),
+    ("EPFL", "APPNP",     "Gate Decomposition", 4.944, 3.596),
+    ("EPFL", "APPNP",     "Fanout Rewire",      0.000, 0.000),
+
+    ("EPFL", "G-U-Net", "Inverter Pair",      2.003, 3.569),
+    ("EPFL", "G-U-Net", "Buffer Insertion",   1.998, 3.596),
+    ("EPFL", "G-U-Net", "Buffer Removal",     0.034, 0.048),
+    ("EPFL", "G-U-Net", "DeMorgan",           0.041, 0.069),
+    ("EPFL", "G-U-Net", "Gate Decomposition", 7.311, 4.428),
+    ("EPFL", "G-U-Net", "Fanout Rewire",      0.043, 0.068),
+
+    ("EPFL", "HetGNN",    "Inverter Pair",      1.165, 2.169),
+    ("EPFL", "HetGNN",    "Buffer Insertion",   1.163, 2.164),
+    ("EPFL", "HetGNN",    "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "HetGNN",    "DeMorgan",           0.000, 0.000),
+    ("EPFL", "HetGNN",    "Gate Decomposition", 13.189, 5.888),
+    ("EPFL", "HetGNN",    "Fanout Rewire",      0.000, 0.000),
+
+    ("EPFL", "SGNN",      "Inverter Pair",      3.786, 6.973),
+    ("EPFL", "SGNN",      "Buffer Insertion",   3.785, 6.970),
+    ("EPFL", "SGNN",      "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "SGNN",      "DeMorgan",           0.000, 0.000),
+    ("EPFL", "SGNN",      "Gate Decomposition", 7.395, 5.738),
+    ("EPFL", "SGNN",      "Fanout Rewire",      0.000, 0.000),
+
+    ("EPFL", "GTN",       "Inverter Pair",      1.346, 2.476),
+    ("EPFL", "GTN",       "Buffer Insertion",   1.347, 2.477),
+    ("EPFL", "GTN",       "Buffer Removal",     0.000, 0.000),
+    ("EPFL", "GTN",       "DeMorgan",           0.000, 0.000),
+    ("EPFL", "GTN",       "Gate Decomposition", 6.216, 4.215),
+    ("EPFL", "GTN",       "Fanout Rewire",      0.000, 0.000),
+]
+
+df = pd.DataFrame(
+    rows,
+    columns=["Split", "GNN", "Perturbation", "mean", "std"],
+)
+
+df["GNN"] = pd.Categorical(df["GNN"], categories=GNNS, ordered=True)
+df["Perturbation"] = pd.Categorical(df["Perturbation"], categories=PERTURBATIONS, ordered=True)
+
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
+
+OUT_DIR = "representative_metric_plots"
+os.makedirs(OUT_DIR, exist_ok=True)
+
+SAVE_PREFIX = "demb_mean_std_demorgan_gate_decomposition_side_by_side"
+METRIC_NAME = r"$D_{\mathrm{emb}}$"
+
+GNNS = [
+    "GCN", "GSAGE", "GIN", "GAT", "MPNN",
+    "APPNP", "G-U-Net", "HetGNN", "SGNN", "GTN"
+]
+
+PERTURBATIONS = [
+    "DeMorgan",
+    "Gate Decomposition",
+]
+
+PERTURBATION_RENAME = {
+    "Inv-pair insert": "Inverter Pair",
+    "Buffer insert": "Buffer Insertion",
+    "Buffer remove": "Buffer Removal",
+    "DeMorgan rewrite": "DeMorgan",
+    "Fanout-preserve rewire": "Fanout Rewire",
+}
+
+# Assumes df already exists with columns:
+# Split, GNN, Perturbation, mean, std
+df_plot = df.copy()
+df_plot["Perturbation"] = df_plot["Perturbation"].replace(PERTURBATION_RENAME)
+
+df_plot["mean"] = pd.to_numeric(df_plot["mean"], errors="coerce")
+df_plot["std"] = pd.to_numeric(df_plot["std"], errors="coerce").fillna(0.0)
+
+df_plot = df_plot[df_plot["Perturbation"].isin(PERTURBATIONS)].copy()
+
+
+def _ordered_split_df(split_name):
+    sub = df_plot[df_plot["Split"].astype(str).str.upper() == split_name.upper()].copy()
+
+    if sub.empty:
+        raise RuntimeError(f"No rows found for split={split_name}")
+
+    sub["GNN"] = pd.Categorical(sub["GNN"], categories=GNNS, ordered=True)
+    sub["Perturbation"] = pd.Categorical(
+        sub["Perturbation"],
+        categories=PERTURBATIONS,
+        ordered=True,
+    )
+
+    return sub
+
+
+def draw_split_panel(fig, gs_cell, split_name, show_legend=False):
+    sub = _ordered_split_df(split_name)
+
+    inner = gs_cell.subgridspec(
+        1,
+        2,
+        width_ratios=[2.7, 1.2],
+        wspace=0.12,
+    )
+
+    ax = fig.add_subplot(inner[0, 0])
+    ax_zoom = fig.add_subplot(inner[0, 1])
+
+    base_y = np.arange(len(GNNS))
+    offsets = {
+        "DeMorgan": -0.13,
+        "Gate Decomposition": 0.13,
+    }
+
+    # -----------------------------
+    # Main plot: DeMorgan + Gate Decomposition
+    # -----------------------------
+    for perturbation in PERTURBATIONS:
+        psub = (
+            sub[sub["Perturbation"] == perturbation]
+            .set_index("GNN")
+            .reindex(GNNS)
+            .reset_index()
+        )
+
+        means = psub["mean"].astype(float).values
+        stds = psub["std"].astype(float).values
+
+        ax.errorbar(
+            means,
+            base_y + offsets[perturbation],
+            xerr=stds,
+            fmt="o",
+            capsize=2.2,
+            markersize=3.8,
+            linewidth=0.9,
+            label=perturbation,
+            alpha=0.9,
+        )
+
+    x_min = np.nanmin(sub["mean"] - sub["std"])
+    x_max = np.nanmax(sub["mean"] + sub["std"])
+    x_pad = 0.08 * max(1.0, x_max - x_min)
+    ax.set_xlim(x_min - x_pad, x_max + x_pad)
+
+    ax.set_yticks(base_y)
+    ax.set_yticklabels(GNNS, fontsize=7)
+    ax.invert_yaxis()
+
+    ax.set_xlabel(METRIC_NAME + " mean ± std", fontsize=8)
+    ax.set_ylabel("")
+    ax.set_title(f"{split_name}: main", fontsize=9)
+
+    ax.tick_params(axis="x", labelsize=7)
+    ax.grid(axis="x", linestyle="--", alpha=0.35)
+
+    if show_legend:
+        ax.legend(
+        fontsize=7,
+        loc="upper center",
+        bbox_to_anchor=(1.95, -0.15),
+        ncol = 2,
+        frameon=True)
+
+    # -----------------------------
+    # Zoom plot: DeMorgan only
+    # -----------------------------
+    zsub = (
+        sub[sub["Perturbation"] == "DeMorgan"]
+        .set_index("GNN")
+        .reindex(GNNS)
+        .reset_index()
+    )
+
+    z_means = zsub["mean"].astype(float).values
+    z_stds = zsub["std"].astype(float).values
+
+    ax_zoom.errorbar(
+        z_means,
+        base_y,
+        xerr=z_stds,
+        fmt="o",
+        capsize=2.2,
+        markersize=3.8,
+        linewidth=0.9,
+        alpha=0.9,
+    )
+
+    zx_min = np.nanmin(z_means - z_stds)
+    zx_max = np.nanmax(z_means + z_stds)
+    zx_pad = 0.18 * max(0.01, zx_max - zx_min)
+
+    ax_zoom.set_xlim(zx_min - zx_pad, zx_max + zx_pad)
+
+    ax_zoom.set_yticks(base_y)
+    ax_zoom.set_yticklabels([], fontsize=7)
+    ax_zoom.invert_yaxis()
+
+    ax_zoom.set_xlabel(METRIC_NAME + " mean ± std", fontsize=8)
+    ax_zoom.set_ylabel("")
+    ax_zoom.set_title(f"Zoom", fontsize=9)
+
+    ax_zoom.tick_params(axis="x", labelsize=7)
+    ax_zoom.grid(axis="x", linestyle="--", alpha=0.35)
+
+    return ax, ax_zoom
+
+
+# =============================================================================
+# BUILD SIDE-BY-SIDE FIGURE
+# =============================================================================
+
+fig = plt.figure(figsize=(6.0, 4.0))
+
+gs = GridSpec(
+    1,
+    2,
+    figure=fig,
+    width_ratios=[1, 1],
+    wspace=0.28,
+)
+
+draw_split_panel(fig, gs[0, 0], "ISCAS85", show_legend=True)
+draw_split_panel(fig, gs[0, 1], "EPFL", show_legend=False)
+
+fig.suptitle(
+    r"Embedding drift under LPRT held-out perturbations",
+    fontsize=10,
+    y=0.995,
+)
+
+plt.tight_layout(rect=[0, 0, 1, 0.96])
+
+pdf_path = os.path.join(OUT_DIR, f"{SAVE_PREFIX}.pdf")
+png_path = os.path.join(OUT_DIR, f"{SAVE_PREFIX}.png")
+
+plt.savefig(pdf_path, dpi=300, bbox_inches="tight")
+plt.savefig(png_path, dpi=300, bbox_inches="tight")
+plt.show()
+
+print(f"Saved: {pdf_path}")
+print(f"Saved: {png_path}")
