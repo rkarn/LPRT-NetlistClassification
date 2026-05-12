@@ -249,8 +249,12 @@ Includes:
 - Drift summary tables
 
 ---
+## `*representative_metric_plots*`
 
-## A consolidated latex table containing all the interpretability results are available in `Representative_metric_values..txt`
+Contains the plots and respective python code to generate those plots. These are generated after extrating the values for each of the representative metrics from the `Representative_metric_values..txt`. 
+
+
+#### A consolidated latex table containing all the interpretability results are available in `Representative_metric_values..txt`.
 
 ---
 
