@@ -1,0 +1,13 @@
+Split,GNN,Perturbation,N,$D_{\mathrm{emb}}$ min--max,$S_{\mathrm{cos}}$ min--max,Margin min--max,Raw drift min--max
+ISCAS85,GraphUNet,Inverter Pair,11,"[0.000, 2.234]","[0.996, 1.000]","[0.7303, 0.9961]","[0.00, 128.69]"
+ISCAS85,GraphUNet,Buffer Insertion,11,"[0.000, 1.572]","[0.998, 1.000]","[0.7243, 0.9961]","[0.00, 128.69]"
+ISCAS85,GraphUNet,Buffer Removal,11,"[0.000, 0.497]","[1.000, 1.000]","[0.7303, 0.9961]","[0.00, 0.00]"
+ISCAS85,GraphUNet,DeMorgan,11,"[0.000, 0.409]","[1.000, 1.000]","[0.7303, 0.9961]","[0.00, 0.00]"
+ISCAS85,GraphUNet,Gate Decomposition,11,"[1.178, 21.616]","[0.476, 0.999]","[0.2028, 0.9850]","[6.00, 4231.90]"
+ISCAS85,GraphUNet,Fanout Rewire,11,"[0.000, 0.551]","[1.000, 1.000]","[0.7280, 0.9961]","[0.00, 0.00]"
+EPFL,GraphUNet,Inverter Pair,12,"[0.000, 8.433]","[0.905, 1.000]","[0.3150, 0.9931]","[0.00, 60.83]"
+EPFL,GraphUNet,Buffer Insertion,12,"[0.000, 8.473]","[0.904, 1.000]","[0.3095, 0.9931]","[0.00, 60.83]"
+EPFL,GraphUNet,Buffer Removal,12,"[0.000, 0.161]","[1.000, 1.000]","[0.4666, 0.9931]","[0.00, 0.00]"
+EPFL,GraphUNet,DeMorgan,12,"[0.000, 0.209]","[1.000, 1.000]","[0.4697, 0.9931]","[0.00, 0.00]"
+EPFL,GraphUNet,Gate Decomposition,12,"[0.000, 14.783]","[0.620, 1.000]","[0.0055, 0.9931]","[0.00, 15804.10]"
+EPFL,GraphUNet,Fanout Rewire,12,"[0.000, 0.209]","[1.000, 1.000]","[0.4697, 0.9931]","[0.00, 0.00]"

@@ -1,0 +1,22 @@
+\begin{table}
+\caption{SGNN representation-level robustness under LPRT held-out evaluation.}
+\label{tab:sgnn_representation_robustness}
+\begin{tabular}{lllrlllll}
+\toprule
+Split & GNN & Perturbation & N & $D_{\mathrm{emb}}$ mean ± std & $S_{\mathrm{cos}}$ mean ± std & Margin mean ± std & Raw drift mean ± std & Accuracy \\
+\midrule
+ISCAS85 & SGNN & Inverter Pair & 11 & 1.141 ± 3.059 & 0.994 ± 0.019 & 0.9428 ± 0.0523 & 22.11 ± 43.55 & 1.000 \\
+ISCAS85 & SGNN & Buffer Insertion & 11 & 1.147 ± 3.058 & 0.994 ± 0.019 & 0.9427 ± 0.0522 & 22.11 ± 43.55 & 1.000 \\
+ISCAS85 & SGNN & Buffer Removal & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9610 ± 0.0320 & 0.00 ± 0.00 & 1.000 \\
+ISCAS85 & SGNN & DeMorgan & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9610 ± 0.0320 & 0.00 ± 0.00 & 1.000 \\
+ISCAS85 & SGNN & Gate Decomposition & 11 & 15.899 ± 6.290 & 0.734 ± 0.220 & 0.4769 ± 0.3759 & 1272.32 ± 1420.81 & 0.273 \\
+ISCAS85 & SGNN & Fanout Rewire & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9610 ± 0.0320 & 0.00 ± 0.00 & 1.000 \\
+EPFL & SGNN & Inverter Pair & 12 & 3.786 ± 6.973 & 0.928 ± 0.142 & 0.7267 ± 0.2921 & 7.19 ± 18.09 & 0.750 \\
+EPFL & SGNN & Buffer Insertion & 12 & 3.785 ± 6.970 & 0.928 ± 0.142 & 0.7260 ± 0.2928 & 7.19 ± 18.09 & 0.750 \\
+EPFL & SGNN & Buffer Removal & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.8014 ± 0.2697 & 0.00 ± 0.00 & 0.917 \\
+EPFL & SGNN & DeMorgan & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.8014 ± 0.2697 & 0.00 ± 0.00 & 0.917 \\
+EPFL & SGNN & Gate Decomposition & 12 & 7.395 ± 5.738 & 0.902 ± 0.132 & 0.6283 ± 0.3424 & 2489.61 ± 4434.88 & 0.500 \\
+EPFL & SGNN & Fanout Rewire & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.8014 ± 0.2697 & 0.00 ± 0.00 & 0.917 \\
+\bottomrule
+\end{tabular}
+\end{table}

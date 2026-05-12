@@ -1,0 +1,22 @@
+\begin{table}
+\caption{HetGNN representation-level robustness under LPRT held-out evaluation.}
+\label{tab:hetgnn_representation_robustness}
+\begin{tabular}{lllrlllll}
+\toprule
+Split & GNN & Perturbation & N & $D_{\mathrm{emb}}$ mean ± std & $S_{\mathrm{cos}}$ mean ± std & Margin mean ± std & Raw drift mean ± std & Accuracy \\
+\midrule
+ISCAS85 & HetGNN & Inverter Pair & 11 & 0.220 ± 0.680 & 1.000 ± 0.001 & 0.9779 ± 0.0198 & 22.11 ± 43.55 & 1.000 \\
+ISCAS85 & HetGNN & Buffer Insertion & 11 & 0.218 ± 0.680 & 1.000 ± 0.001 & 0.9779 ± 0.0198 & 22.11 ± 43.55 & 1.000 \\
+ISCAS85 & HetGNN & Buffer Removal & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9784 ± 0.0199 & 0.00 ± 0.00 & 1.000 \\
+ISCAS85 & HetGNN & DeMorgan & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9784 ± 0.0199 & 0.00 ± 0.00 & 1.000 \\
+ISCAS85 & HetGNN & Gate Decomposition & 11 & 15.723 ± 4.633 & 0.735 ± 0.160 & 0.3907 ± 0.3275 & 1272.32 ± 1420.81 & 0.364 \\
+ISCAS85 & HetGNN & Fanout Rewire & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9784 ± 0.0199 & 0.00 ± 0.00 & 1.000 \\
+EPFL & HetGNN & Inverter Pair & 12 & 1.165 ± 2.169 & 0.993 ± 0.016 & 0.9435 ± 0.0809 & 7.19 ± 18.09 & 1.000 \\
+EPFL & HetGNN & Buffer Insertion & 12 & 1.163 ± 2.164 & 0.993 ± 0.016 & 0.9439 ± 0.0797 & 7.19 ± 18.09 & 1.000 \\
+EPFL & HetGNN & Buffer Removal & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9716 ± 0.0214 & 0.00 ± 0.00 & 1.000 \\
+EPFL & HetGNN & DeMorgan & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9716 ± 0.0214 & 0.00 ± 0.00 & 1.000 \\
+EPFL & HetGNN & Gate Decomposition & 12 & 13.189 ± 5.888 & 0.778 ± 0.146 & 0.4438 ± 0.3455 & 2489.61 ± 4434.88 & 0.333 \\
+EPFL & HetGNN & Fanout Rewire & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.9716 ± 0.0214 & 0.00 ± 0.00 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

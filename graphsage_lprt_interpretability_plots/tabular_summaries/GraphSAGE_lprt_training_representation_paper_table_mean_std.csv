@@ -1,0 +1,13 @@
+Split,GNN,Perturbation,N,$D_{\mathrm{emb}}$ mean ± std,$S_{\mathrm{cos}}$ mean ± std,Margin mean ± std,Raw drift mean ± std,Accuracy
+ISCAS85,GraphSAGE,Inverter Pair,11,2.122 ± 6.253,0.985 ± 0.049,0.9311 ± 0.0736,22.11 ± 43.55,1.000
+ISCAS85,GraphSAGE,Buffer Insertion,11,2.102 ± 6.273,0.985 ± 0.049,0.9315 ± 0.0736,22.11 ± 43.55,1.000
+ISCAS85,GraphSAGE,Buffer Removal,11,0.000 ± 0.000,1.000 ± 0.000,0.9387 ± 0.0729,0.00 ± 0.00,1.000
+ISCAS85,GraphSAGE,DeMorgan,11,0.000 ± 0.000,1.000 ± 0.000,0.9387 ± 0.0729,0.00 ± 0.00,1.000
+ISCAS85,GraphSAGE,Gate Decomposition,11,9.087 ± 4.381,0.850 ± 0.179,0.8234 ± 0.1762,1272.32 ± 1420.81,0.636
+ISCAS85,GraphSAGE,Fanout Rewire,11,0.000 ± 0.000,1.000 ± 0.000,0.9387 ± 0.0729,0.00 ± 0.00,1.000
+EPFL,GraphSAGE,Inverter Pair,12,2.263 ± 4.208,0.965 ± 0.075,0.6330 ± 0.3366,7.19 ± 18.09,1.000
+EPFL,GraphSAGE,Buffer Insertion,12,2.272 ± 4.225,0.964 ± 0.076,0.6323 ± 0.3387,7.19 ± 18.09,1.000
+EPFL,GraphSAGE,Buffer Removal,12,0.000 ± 0.000,1.000 ± 0.000,0.7290 ± 0.2515,0.00 ± 0.00,1.000
+EPFL,GraphSAGE,DeMorgan,12,0.000 ± 0.000,1.000 ± 0.000,0.7290 ± 0.2515,0.00 ± 0.00,1.000
+EPFL,GraphSAGE,Gate Decomposition,12,8.137 ± 6.153,0.881 ± 0.143,0.4950 ± 0.3497,2489.61 ± 4434.88,0.583
+EPFL,GraphSAGE,Fanout Rewire,12,0.000 ± 0.000,1.000 ± 0.000,0.7290 ± 0.2515,0.00 ± 0.00,1.000

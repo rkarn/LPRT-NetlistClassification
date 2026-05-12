@@ -1,0 +1,22 @@
+\begin{table}
+\caption{GraphUNet representation-level robustness under LPRT held-out evaluation.}
+\label{tab:graphunet_representation_robustness}
+\begin{tabular}{lllrlllll}
+\toprule
+Split & GNN & Perturbation & N & $D_{\mathrm{emb}}$ mean ± std & $S_{\mathrm{cos}}$ mean ± std & Margin mean ± std & Raw drift mean ± std & Accuracy \\
+\midrule
+ISCAS85 & GraphUNet & Inverter Pair & 11 & 0.334 ± 0.648 & 1.000 ± 0.001 & 0.9113 ± 0.0924 & 22.11 ± 43.55 & 1.000 \\
+ISCAS85 & GraphUNet & Buffer Insertion & 11 & 0.257 ± 0.464 & 1.000 ± 0.001 & 0.9132 ± 0.0947 & 22.11 ± 43.55 & 1.000 \\
+ISCAS85 & GraphUNet & Buffer Removal & 11 & 0.081 ± 0.150 & 1.000 ± 0.000 & 0.9136 ± 0.0941 & 0.00 ± 0.00 & 1.000 \\
+ISCAS85 & GraphUNet & DeMorgan & 11 & 0.081 ± 0.130 & 1.000 ± 0.000 & 0.9136 ± 0.0941 & 0.00 ± 0.00 & 1.000 \\
+ISCAS85 & GraphUNet & Gate Decomposition & 11 & 11.270 ± 6.478 & 0.831 ± 0.171 & 0.6447 ± 0.3130 & 1272.32 ± 1420.81 & 0.455 \\
+ISCAS85 & GraphUNet & Fanout Rewire & 11 & 0.091 ± 0.168 & 1.000 ± 0.000 & 0.9134 ± 0.0945 & 0.00 ± 0.00 & 1.000 \\
+EPFL & GraphUNet & Inverter Pair & 12 & 2.003 ± 3.569 & 0.979 ± 0.037 & 0.7509 ± 0.2281 & 7.19 ± 18.09 & 0.917 \\
+EPFL & GraphUNet & Buffer Insertion & 12 & 1.998 ± 3.596 & 0.979 ± 0.038 & 0.7511 ± 0.2283 & 7.19 ± 18.09 & 0.917 \\
+EPFL & GraphUNet & Buffer Removal & 12 & 0.034 ± 0.048 & 1.000 ± 0.000 & 0.8140 ± 0.1862 & 0.00 ± 0.00 & 1.000 \\
+EPFL & GraphUNet & DeMorgan & 12 & 0.041 ± 0.069 & 1.000 ± 0.000 & 0.8143 ± 0.1857 & 0.00 ± 0.00 & 1.000 \\
+EPFL & GraphUNet & Gate Decomposition & 12 & 7.311 ± 4.428 & 0.904 ± 0.103 & 0.5391 ± 0.3564 & 2489.61 ± 4434.88 & 0.667 \\
+EPFL & GraphUNet & Fanout Rewire & 12 & 0.043 ± 0.068 & 1.000 ± 0.000 & 0.8143 ± 0.1857 & 0.00 ± 0.00 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

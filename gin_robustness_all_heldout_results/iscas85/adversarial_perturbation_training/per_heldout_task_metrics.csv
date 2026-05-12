@@ -1,7 +1,0 @@
-split,experiment,model,test_task,num_graphs,accuracy,macro_precision,macro_recall,macro_f1
-iscas85,adversarial_perturbation_training,GIN,13_inv_pair_insert,11,1.0,1.0,1.0,1.0
-iscas85,adversarial_perturbation_training,GIN,14_buffer_insert,11,1.0,1.0,1.0,1.0
-iscas85,adversarial_perturbation_training,GIN,15_buffer_remove,11,1.0,1.0,1.0,1.0
-iscas85,adversarial_perturbation_training,GIN,16_demorgan_rewrite,11,1.0,1.0,1.0,1.0
-iscas85,adversarial_perturbation_training,GIN,17_gate_decomposition,11,0.6363636363636364,0.5303030303030303,0.6363636363636364,0.5606060606060606
-iscas85,adversarial_perturbation_training,GIN,18_fanout_preserve_rewire,11,1.0,1.0,1.0,1.0

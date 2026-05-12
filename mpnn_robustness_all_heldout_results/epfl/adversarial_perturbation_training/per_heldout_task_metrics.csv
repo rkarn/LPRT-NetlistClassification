@@ -1,7 +1,0 @@
-split,experiment,model,test_task,num_graphs,accuracy,macro_precision,macro_recall,macro_f1
-epfl,adversarial_perturbation_training,MPNN,13_inv_pair_insert,12,1.0,1.0,1.0,1.0
-epfl,adversarial_perturbation_training,MPNN,14_buffer_insert,12,1.0,1.0,1.0,1.0
-epfl,adversarial_perturbation_training,MPNN,15_buffer_remove,12,1.0,1.0,1.0,1.0
-epfl,adversarial_perturbation_training,MPNN,16_demorgan_rewrite,12,1.0,1.0,1.0,1.0
-epfl,adversarial_perturbation_training,MPNN,17_gate_decomposition,12,0.75,0.625,0.75,0.6666666666666666
-epfl,adversarial_perturbation_training,MPNN,18_fanout_preserve_rewire,12,1.0,1.0,1.0,1.0

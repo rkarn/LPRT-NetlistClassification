@@ -1,0 +1,22 @@
+\begin{table}
+\caption{GCN representation-level robustness under LPRT held-out evaluation.}
+\label{tab:gcn_representation_robustness}
+\begin{tabular}{lllrlllll}
+\toprule
+Split & GNN & Perturbation & N & $D_{\mathrm{emb}}$ mean ± std & $S_{\mathrm{cos}}$ mean ± std & Margin mean ± std & Raw drift mean ± std & Accuracy \\
+\midrule
+ISCAS85 & GCN & Inverter Pair & 11 & 1.226 ± 4.024 & 0.991 ± 0.031 & 0.5315 ± 0.3333 & 22.11 ± 43.55 & 0.727 \\
+ISCAS85 & GCN & Buffer Insertion & 11 & 1.262 ± 3.981 & 0.991 ± 0.031 & 0.5321 ± 0.3341 & 22.11 ± 43.55 & 0.727 \\
+ISCAS85 & GCN & Buffer Removal & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.5451 ± 0.3501 & 0.00 ± 0.00 & 0.727 \\
+ISCAS85 & GCN & DeMorgan & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.5451 ± 0.3501 & 0.00 ± 0.00 & 0.727 \\
+ISCAS85 & GCN & Gate Decomposition & 11 & 8.949 ± 5.110 & 0.838 ± 0.160 & 0.6710 ± 0.3376 & 1272.32 ± 1420.81 & 0.545 \\
+ISCAS85 & GCN & Fanout Rewire & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.5451 ± 0.3501 & 0.00 ± 0.00 & 0.727 \\
+EPFL & GCN & Inverter Pair & 12 & 2.591 ± 4.691 & 0.962 ± 0.068 & 0.5833 ± 0.3205 & 7.19 ± 18.09 & 0.167 \\
+EPFL & GCN & Buffer Insertion & 12 & 2.585 ± 4.680 & 0.963 ± 0.068 & 0.5829 ± 0.3204 & 7.19 ± 18.09 & 0.167 \\
+EPFL & GCN & Buffer Removal & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.6299 ± 0.3514 & 0.00 ± 0.00 & 0.250 \\
+EPFL & GCN & DeMorgan & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.6299 ± 0.3514 & 0.00 ± 0.00 & 0.250 \\
+EPFL & GCN & Gate Decomposition & 12 & 4.828 ± 2.883 & 0.948 ± 0.058 & 0.7153 ± 0.3033 & 2489.61 ± 4434.88 & 0.250 \\
+EPFL & GCN & Fanout Rewire & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.6299 ± 0.3514 & 0.00 ± 0.00 & 0.250 \\
+\bottomrule
+\end{tabular}
+\end{table}

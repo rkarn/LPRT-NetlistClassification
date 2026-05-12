@@ -1,0 +1,22 @@
+\begin{table}
+\caption{MPNN representation-level robustness under LPRT held-out evaluation.}
+\label{tab:mpnn_representation_robustness}
+\begin{tabular}{lllrlllll}
+\toprule
+Split & GNN & Perturbation & N & $D_{\mathrm{emb}}$ mean ± std & $S_{\mathrm{cos}}$ mean ± std & Margin mean ± std & Raw drift mean ± std & Accuracy \\
+\midrule
+ISCAS85 & MPNN & Inverter Pair & 11 & 0.009 ± 0.018 & 1.000 ± 0.000 & 0.8587 ± 0.1741 & 22.11 ± 43.55 & 1.000 \\
+ISCAS85 & MPNN & Buffer Insertion & 11 & 0.008 ± 0.017 & 1.000 ± 0.000 & 0.8587 ± 0.1740 & 22.11 ± 43.55 & 1.000 \\
+ISCAS85 & MPNN & Buffer Removal & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.8588 ± 0.1738 & 0.00 ± 0.00 & 1.000 \\
+ISCAS85 & MPNN & DeMorgan & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.8588 ± 0.1738 & 0.00 ± 0.00 & 1.000 \\
+ISCAS85 & MPNN & Gate Decomposition & 11 & 10.994 ± 7.583 & 0.823 ± 0.172 & 0.6500 ± 0.2879 & 1272.32 ± 1420.81 & 0.364 \\
+ISCAS85 & MPNN & Fanout Rewire & 11 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.8588 ± 0.1738 & 0.00 ± 0.00 & 1.000 \\
+EPFL & MPNN & Inverter Pair & 12 & 2.363 ± 4.316 & 0.970 ± 0.061 & 0.7839 ± 0.2506 & 7.19 ± 18.09 & 0.583 \\
+EPFL & MPNN & Buffer Insertion & 12 & 2.361 ± 4.312 & 0.970 ± 0.060 & 0.7836 ± 0.2505 & 7.19 ± 18.09 & 0.583 \\
+EPFL & MPNN & Buffer Removal & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.7173 ± 0.2950 & 0.00 ± 0.00 & 0.667 \\
+EPFL & MPNN & DeMorgan & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.7173 ± 0.2950 & 0.00 ± 0.00 & 0.667 \\
+EPFL & MPNN & Gate Decomposition & 12 & 4.061 ± 3.699 & 0.959 ± 0.078 & 0.6072 ± 0.3616 & 2489.61 ± 4434.88 & 0.500 \\
+EPFL & MPNN & Fanout Rewire & 12 & 0.000 ± 0.000 & 1.000 ± 0.000 & 0.7173 ± 0.2950 & 0.00 ± 0.00 & 0.667 \\
+\bottomrule
+\end{tabular}
+\end{table}

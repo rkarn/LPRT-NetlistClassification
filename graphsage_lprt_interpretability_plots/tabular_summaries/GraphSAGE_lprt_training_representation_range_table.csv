@@ -1,0 +1,13 @@
+Split,GNN,Perturbation,N,$D_{\mathrm{emb}}$ min--max,$S_{\mathrm{cos}}$ min--max,Margin min--max,Raw drift min--max
+ISCAS85,GraphSAGE,Inverter Pair,11,"[0.000, 20.918]","[0.838, 1.000]","[0.7583, 1.0000]","[0.00, 128.69]"
+ISCAS85,GraphSAGE,Buffer Insertion,11,"[0.000, 20.969]","[0.838, 1.000]","[0.7583, 1.0000]","[0.00, 128.69]"
+ISCAS85,GraphSAGE,Buffer Removal,11,"[0.000, 0.000]","[1.000, 1.000]","[0.7583, 1.0000]","[0.00, 0.00]"
+ISCAS85,GraphSAGE,DeMorgan,11,"[0.000, 0.000]","[1.000, 1.000]","[0.7583, 1.0000]","[0.00, 0.00]"
+ISCAS85,GraphSAGE,Gate Decomposition,11,"[1.778, 16.956]","[0.433, 0.997]","[0.4867, 0.9993]","[6.00, 4231.90]"
+ISCAS85,GraphSAGE,Fanout Rewire,11,"[0.000, 0.000]","[1.000, 1.000]","[0.7583, 1.0000]","[0.00, 0.00]"
+EPFL,GraphSAGE,Inverter Pair,12,"[0.000, 11.540]","[0.756, 1.000]","[0.0415, 0.9970]","[0.00, 60.83]"
+EPFL,GraphSAGE,Buffer Insertion,12,"[0.000, 11.581]","[0.754, 1.000]","[0.0374, 0.9970]","[0.00, 60.83]"
+EPFL,GraphSAGE,Buffer Removal,12,"[0.000, 0.000]","[1.000, 1.000]","[0.2591, 0.9970]","[0.00, 0.00]"
+EPFL,GraphSAGE,DeMorgan,12,"[0.000, 0.000]","[1.000, 1.000]","[0.2591, 0.9970]","[0.00, 0.00]"
+EPFL,GraphSAGE,Gate Decomposition,12,"[0.000, 20.733]","[0.615, 1.000]","[0.0457, 0.9486]","[0.00, 15804.10]"
+EPFL,GraphSAGE,Fanout Rewire,12,"[0.000, 0.000]","[1.000, 1.000]","[0.2591, 0.9970]","[0.00, 0.00]"
