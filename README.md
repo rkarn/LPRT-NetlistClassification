@@ -1,7 +1,7 @@
 # Logic-Preserving Robustness Training for GNN-Based Netlist Classification
 
 This repository contains the complete experimental pipeline for evaluating the robustness of multiple Graph Neural Network (GNN) architectures on logic-preserving perturbations of hardware netlists derived from ISCAS’85 and EPFL benchmark circuits.  
-The work studies how different GNN architectures behave under resynthesis-based transformations and adversarial perturbation settings while analyzing embedding stability, prediction robustness, and representation invariance.
+The work studies how different GNN architectures behave under resynthesis-based transformations or logic preserving perturbation settings while analyzing embedding stability, prediction robustness, and representation invariance.
 
 #### The ISCAS and EPFL netlist is downloaded from `https://github.com/jpsety/verilog_benchmark_circuits`.
 
@@ -82,23 +82,12 @@ Generated outputs are stored under:
 
 # Robustness Training Notebooks
 
-Each notebook follows the same 4-stage experimental pipeline:
-
-1. Controlled robustness training/evaluation
-2. Held-out perturbation evaluation
-3. Interpretability and embedding analysis
-4. Combined robustness visualization figures
-
----
-
 ## `Robustness training GCN.ipynb`
 
 Implements robustness evaluation using Graph Convolutional Networks (GCN).
 
 Includes:
-- Baseline clean-only training
 - Resynthesis augmentation training
-- Adversarial perturbation training
 - Embedding drift analysis
 - Cosine invariance analysis
 - Decision-margin analysis
@@ -177,7 +166,7 @@ Studies hierarchical pooling robustness under structural perturbations.
 
 ## `Robustness training other MLs (non-GNNs).ipynb`
 
-Implements the fully connected neural network (FCNN), decision tree (DT) and k-nearest neighbor (k-NN) instead of GNN to isnpect the performance of these non-GNN model for robustness training. 
+Implements the fully connected neural network (FCNN), decision tree (DT) and k-nearest neighbor (k-NN) instead of GNN to inspect the performance of these non-GNN model for robustness training. 
 
 ---
 
@@ -230,11 +219,11 @@ Includes:
 
 # Result Folders
 
-Each architecture has three main output folders:
+Each architecture has two main output folders:
 
 ---
 
-## `*_robustness_results_v2/`
+## `*_lprt_all_helpout_results/`
 
 Contains controlled robustness training results.
 
@@ -247,73 +236,21 @@ Includes:
 
 ---
 
-## `*_robustness_all_heldout_results/`
-
-Contains evaluation results on held-out logic-preserving perturbations.
-
-Includes:
-- Per-task robustness metrics
-- Macro/weighted F1 scores
-- Held-out perturbation evaluations
-- Final pooled robustness summaries
-
----
-
-## `*_interpretability_plots/`
+## `*_lprt_interpretability_plots/`
 
 Contains interpretability artifacts and embedding analysis outputs.
 
 Includes:
-- Embedding projection plots
 - Embedding drift distributions
-- Cosine invariance plots
-- Decision-margin plots
-- Raw-vs-learned drift plots
-- Combined 8-subplot robustness figures
+- Cosine invariance 
+- Decision-margin 
+- Raw-vs-learned drift 
 - Embedding CSV files
 - Drift summary tables
 
 ---
 
-# Experimental Settings
-
-The repository evaluates robustness under three experimental regimes:
-
-| Experiment | Description |
-|---|---|
-| `baseline_clean_only` | Training only on original clean circuits |
-| `resynthesis_augmented` | Training on conventional resynthesis perturbations |
-| `adversarial_seen_13_to_16` | Training including adversarial perturbation families |
-
-Held-out perturbations include:
-
-- Inverter-pair insertion
-- Buffer insertion
-- Buffer removal
-- DeMorgan rewrites
-- Gate decomposition
-- Fanout-preserving rewiring
-
----
-
-# Interpretability Analysis
-
-The interpretability pipeline evaluates:
-
-- Graph embedding drift
-- Cosine similarity invariance
-- Prediction confidence margins
-- Structural drift vs learned drift
-- Embedding-space clustering
-- Perturbation family separability
-
-Visualization methods include:
-
-- PCA
-- t-SNE
-- Distribution boxplots
-- Scatter plots
-- Combined multi-panel robustness figures
+## A consolidated latex table containing all the interpretability results are available in `Representative_metric_values..txt`
 
 ---
 
