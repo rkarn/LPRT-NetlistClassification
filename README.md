@@ -249,7 +249,7 @@ Includes:
 - Drift summary tables
 
 ---
-## `*representative_metric_plots*`
+## `representative_metric_plots`
 
 Contains the plots and respective python code to generate those plots. These are generated after extrating the values for each of the representative metrics from the `Representative_metric_values..txt`. 
 
