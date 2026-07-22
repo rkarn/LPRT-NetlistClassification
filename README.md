@@ -3,6 +3,8 @@
 This repository contains the complete experimental pipeline for evaluating the robustness of multiple Graph Neural Network (GNN) architectures on logic-preserving perturbations of hardware netlists derived from ISCAS’85 and EPFL benchmark circuits.  
 The work studies how different GNN architectures behave under resynthesis-based transformations or logic preserving perturbation settings while analyzing embedding stability, prediction robustness, and representation invariance.
 
+## [Supplementary document](Supplementary_Document.pdf) provide additional results and artificats that were omitted in the main paper due to space constraints. The source for those results are available in [Extra_Results](Extra_Results) folder 
+
 #### The ISCAS and EPFL netlist is downloaded from `https://github.com/jpsety/verilog_benchmark_circuits`.
 
 ---
